@@ -186,5 +186,19 @@ int main(void) {
   refcount_dec(hellos);
   refcount_dec(result_arr);
 
+  // Test handling cycle
+  snek_object_t *first_obj = new_snek_array(1);
+  snek_object_t *second_obj = new_snek_array(1);
+  printf("first_obj->refcount: %d\n", first_obj->refcount);
+  printf("second_obj->refcount: %d\n", second_obj->refcount);
+  snek_array_set(first_obj, 0, second_obj);
+  snek_array_set(second_obj, 0, first_obj);
+  printf("first_obj->refcount: %d\n", first_obj->refcount);
+  printf("second_obj->refcount: %d\n", second_obj->refcount);
+  refcount_dec(first_obj);
+  refcount_dec(second_obj);
+  // Memory leak occurs because first_obj and second_obj never be freed
+  printf("first_obj->refcount: %d\n", first_obj->refcount);
+  printf("second_obj->refcount: %d\n", second_obj->refcount);
   return 0;
 }
