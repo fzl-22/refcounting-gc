@@ -76,7 +76,7 @@ snek_object_t *new_snek_integer(int value) {
 }
 
 snek_object_t *new_snek_float(float value) {
-  snek_object_t *new_obj = malloc(sizeof(snek_object_t));
+  snek_object_t *new_obj = _new_snek_object();
   if (new_obj == NULL) {
     return NULL;
   }
@@ -88,7 +88,7 @@ snek_object_t *new_snek_float(float value) {
 }
 
 snek_object_t *new_snek_string(char *value) {
-  snek_object_t *new_obj = malloc(sizeof(snek_object_t));
+  snek_object_t *new_obj = _new_snek_object();
   if (new_obj == NULL) {
     return NULL;
   }
@@ -115,7 +115,7 @@ snek_object_t *new_snek_vector3(snek_object_t *x, snek_object_t *y,
     return NULL;
   }
 
-  snek_object_t *new_obj = malloc(sizeof(snek_object_t));
+  snek_object_t *new_obj = _new_snek_object();
   if (new_obj == NULL) {
     return NULL;
   }
@@ -130,7 +130,7 @@ snek_object_t *new_snek_vector3(snek_object_t *x, snek_object_t *y,
 }
 
 snek_object_t *new_snek_array(size_t size) {
-  snek_object_t *new_obj = malloc(sizeof(snek_object_t));
+  snek_object_t *new_obj = _new_snek_object();
   if (new_obj == NULL) {
     return NULL;
   }
